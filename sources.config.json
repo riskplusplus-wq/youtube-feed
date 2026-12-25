@@ -1,0 +1,13 @@
+{
+  "refreshIntervalMinutes": 20,
+  "sources": [
+    {
+      "title": "Sean Foo Gold",
+      "url": "https://www.youtube.com/@SeanFooGold"
+    },
+    {
+      "title": "Science étonnante",
+      "url": "https://www.youtube.com/@ScienceEtonnante"
+    }
+  ]
+}
