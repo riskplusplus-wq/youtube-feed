@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f6f8" />
+    <meta
+      name="description"
+      content="Un suivi simple des vidéos YouTube non visionnées pour vos chaînes choisies."
+    />
+    <title>Vidéos YouTube à regarder</title>
+    <link rel="manifest" href="./manifest.webmanifest" crossorigin="use-credentials" />
+    <link rel="icon" href="./icons/icon-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Suivi YouTube personnel</p>
+          <h1>Vidéos à regarder</h1>
+          <p>Ouvrez une vidéo pour la colorer; utilisez × pour la marquer comme visionnée.</p>
+        </div>
+        <div class="hero-actions" aria-label="Actions principales">
+          <button id="sort-channels" class="button" type="button" title="Placer les chaînes avec le moins de vidéos affichées en haut">Trier</button>
+          <button id="refresh-feed" class="button" type="button">Actualiser</button>
+          <button id="reset-all" class="button danger" type="button">Reset global</button>
+        </div>
+      </header>
+
+      <section class="status-bar" aria-label="État du suivi">
+        <div>
+          <span>Dernière mise à jour</span>
+          <strong id="generated-at">Recherche des vidéos…</strong>
+        </div>
+        <div>
+          <span>File d’attente</span>
+          <strong id="unwatched-count">—</strong>
+        </div>
+      </section>
+
+      <section class="channel-editor" aria-labelledby="add-channel-title">
+        <form id="add-channel-form" class="add-channel-form">
+          <label id="add-channel-title" for="add-channel-input">Chaîne</label>
+          <input
+            id="add-channel-input"
+            type="text"
+            inputmode="url"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Nom, @chaîne ou adresse YouTube"
+          />
+          <button id="add-channel-button" class="button" type="submit">Ajouter</button>
+          <p class="add-channel-help">Ajouts et retraits enregistrés sur cet appareil.</p>
+          <p id="add-channel-error" class="form-error" hidden></p>
+        </form>
+      </section>
+
+      <div id="notice" class="notice" hidden></div>
+
+      <div id="channels-container" class="channels-container" aria-live="polite">
+        <div class="loading-state" aria-label="Chargement des vidéos">
+          <span></span>
+          <span></span>
+          <span></span>
+          <p>Chargement des vidéos…</p>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <p>
+          Les vidéos viennent de YouTube; les ajouts instantanés passent par rss2json/Piped. Les états « cliqué » et
+          « visionné » restent dans ce navigateur.
+        </p>
+      </footer>
+    </main>
+
+    <div id="undo-toast" class="toast" role="status" hidden>
+      <span id="undo-text"></span>
+      <button id="undo-button" type="button">Annuler</button>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
